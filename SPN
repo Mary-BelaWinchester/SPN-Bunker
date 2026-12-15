@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Supernatural Bunker</title>
+<style>
+/* We will add your CSS styles right here next! */
+  </style>
+</head>
+ <!-- Top Navigation & Bunker Banner -->
+  <header class="bunker-header">
+    <nav class="navbar">
+      <span class="logo">MEN OF LETTERS // ARCHIVE</span>
+      <ul class="nav-links">
+        <li><a href="#hunters">Hunters</a></li>
+        <li><a href="#armory">The Impala</a></li>
+        <li><a href="#emergency">Panic Button</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>The Supernatural Bunker</h1>
+      <p>Saving people, hunting things, and arguing over who gets the last slice of pie.</p>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container">
+
+    <!-- Section 1: Character Cards -->
+    <section id="hunters" class="card-grid">
+      <article class="card">
+        <h2>Dean's Pie & Music Log</h2>
+        <p><strong>Rule #1:</strong> Driver picks the music, shotgun shuts his cakehole.</p>
+        <p><strong>Current Mood:</strong> Looking for a diner that hasn't been destroyed by a demon yet.</p>
+      </article>
+
+      <article class="card">
+        <h2>Sam's Lore & Research Desk</h2>
+        <p><strong>Current Task:</strong> Reading a 900-year-old Latin tablet while sighing at Dean.</p>
+        <p><strong>Status:</strong> Hair volume at maximum capacity.</p>
+      </article>
+
+      <article class="card cas-card">
+        <h2>Castiel's Confusion Corner</h2>
+        <p><strong>Status:</strong> Standing way too close behind you. Interrogating a cat.</p>
+        <p><em>"I don't understand that reference."</em></p>
+      </article>
+    </section>
+
+    <!-- Section 2: Baby (1967 Impala) -->
+    <section id="armory" class="impala-box">
+      <h2>1967 Chevy Impala Trunk Inventory</h2>
+      <ul>
+        <li>4 shotguns (rock salt loaded)</li>
+        <li>12 gallons of holy water</li>
+        <li>47 fake FBI badges (all named after rock stars)</li>
+        <li>0 vegetables</li>
+      </ul>
+    </section>
+
+    <!-- Section 3: Interactive Panic Zone -->
+    <section id="emergency" class="panic-zone">
+      <h2>Monster Emergency Scanner</h2>
+      <p>Lights flickering? Smell sulfur? Hit a button below:</p>
+      <div class="btn-group">
+        <button id="salt-btn">Pour Salt Circle</button>
+        <button id="cas-btn">Summon Castiel</button>
+      </div>
+      <p id="alert-box">Status: Bunker wards are holding. Probably.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bunker-footer">
+    <p>Built by a Hunter in Training • Approved by Bobby Singer ("Idjits!")</p>
+  </footer>
+
+</body>
+</html>
