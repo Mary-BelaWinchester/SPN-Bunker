@@ -1,14 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Supernatural Bunker</title>
-<style>
-/* We will add your CSS styles right here next! */
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Supernatural Bunker</title>
+  <style>
+    /* 1. Reset & Theme Colors */
+    :root {
+      --bg: #0d0f14;
+      --panel: #161a23;
+      --border: #2a303d;
+      --amber: #d97706;
+      --amber-bright: #f59e0b;
+      --cas-blue: #38bdf8;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* 2. Header & Responsive Flexbox Navbar */
+    .bunker-header {
+      background: linear-gradient(180deg, #161a23 0%, #0d0f14 100%);
+      border-bottom: 2px solid var(--amber);
+      padding: 1rem 1.5rem 2.5rem;
+    }
+
+    .navbar {
+      max-width: 1000px;
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--amber-bright);
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--amber-bright);
+    }
+
+    .hero {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      color: var(--amber-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* 3. Main Container & Responsive CSS Grid */
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card, .impala-box, .panic-zone {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card {
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+    }
+
+    .card h2, .impala-box h2, .panic-zone h2 {
+      color: var(--amber-bright);
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    .cas-card h2 {
+      color: var(--cas-blue);
+    }
+
+    .cas-card:hover {
+      border-color: var(--cas-blue);
+    }
+
+    /* 4. Impala Inventory List */
+    .impala-box ul {
+      padding-left: 1.25rem;
+      color: var(--text);
+    }
+
+    .impala-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* 5. Interactive Panic Zone & Buttons */
+    .panic-zone {
+      text-align: center;
+      border: 2px dashed var(--cas-blue);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    button {
+      background: var(--amber);
+      color: #111;
+      font-weight: 700;
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--amber-bright);
+      transform: scale(1.03);
+    }
+
+    #cas-btn {
+      background: var(--cas-blue);
+    }
+
+    #alert-box {
+      font-weight: 600;
+      color: #fde68a;
+      min-height: 1.5rem;
+    }
+
+    /* 6. Footer */
+    .bunker-footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
   </style>
 </head>
- <!-- Top Navigation & Bunker Banner -->
+<body>
+
+  <!-- Top Navigation & Bunker Banner -->
   <header class="bunker-header">
     <nav class="navbar">
       <span class="logo">MEN OF LETTERS // ARCHIVE</span>
@@ -33,19 +227,19 @@
       <article class="card">
         <h2>Dean's Pie & Music Log</h2>
         <p><strong>Rule #1:</strong> Driver picks the music, shotgun shuts his cakehole.</p>
-        <p><strong>Current Mood:</strong> Looking for a diner that hasn't been destroyed by a demon yet.</p>
+        <p style="margin-top:0.5rem;"><strong>Current Mood:</strong> Looking for a diner that hasn't been destroyed by a demon yet.</p>
       </article>
 
       <article class="card">
         <h2>Sam's Lore & Research Desk</h2>
         <p><strong>Current Task:</strong> Reading a 900-year-old Latin tablet while sighing at Dean.</p>
-        <p><strong>Status:</strong> Hair volume at maximum capacity.</p>
+        <p style="margin-top:0.5rem;"><strong>Status:</strong> Hair volume at maximum capacity.</p>
       </article>
 
       <article class="card cas-card">
         <h2>Castiel's Confusion Corner</h2>
         <p><strong>Status:</strong> Standing way too close behind you. Interrogating a cat.</p>
-        <p><em>"I don't understand that reference."</em></p>
+        <p style="margin-top:0.5rem;"><em>"I don't understand that reference."</em></p>
       </article>
     </section>
 
@@ -78,5 +272,34 @@
     <p>Built by a Hunter in Training • Approved by Bobby Singer ("Idjits!")</p>
   </footer>
 
+  <!-- Interactive JavaScript -->
+  <script>
+    const alertBox = document.getElementById("alert-box");
+    const saltBtn = document.getElementById("salt-btn");
+    const casBtn = document.getElementById("cas-btn");
+
+    const saltMessages = [
+      "Salt circle deployed! Too bad a gentle breeze just ruined it.",
+      "Hula-hoop salt ring active! Demons are mildly inconvenienced.",
+      "Out of rock salt! Throwing diner salt packets instead."
+    ];
+
+    const casMessages = [
+      "WHOOSH! Castiel appeared directly behind your left shoulder.",
+      "Cas: 'Hello. I found a liquor store. And I drank it.'",
+      "Cas: 'Hey, Assbutt!' (A Molotov cocktail has been thrown.)"
+    ];
+
+    saltBtn.addEventListener("click", () => {
+      const randomLine = saltMessages[Math.floor(Math.random() * saltMessages.length)];
+      alertBox.textContent = randomLine;
+    });
+
+    casBtn.addEventListener("click", () => {
+      const randomLine = casMessages[Math.floor(Math.random() * casMessages.length)];
+      alertBox.textContent = randomLine;
+    });
+  </script>
+
 </body>
-</html>
+<html/>
